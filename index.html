@@ -1,0 +1,236 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.hero { background: #1a1a1a; border-radius: var(--border-radius-lg); padding: 2rem 1.75rem 1.75rem; margin-bottom: 1.25rem; position: relative; overflow: hidden; }
+.hero-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #E24B4A; border-radius: 12px 12px 0 0; }
+.brand { font-size: 11px; letter-spacing: 0.12em; color: #888780; margin-bottom: 0.75rem; font-weight: 500; }
+.hero h1 { font-size: 24px; font-weight: 500; color: #fff; line-height: 1.25; margin-bottom: 0.5rem; }
+.hero-tag { display: inline-block; background: #E24B4A; color: #fff; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 4px; margin-bottom: 0.75rem; letter-spacing: 0.04em; }
+.hero-desc { font-size: 13px; color: #B4B2A9; line-height: 1.65; }
+.hashtag { color: #EF9F27; font-weight: 500; }
+.period-bar { background: #2C2C2A; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 10px; margin-top: 1rem; }
+.period-dot { width: 8px; height: 8px; border-radius: 50%; background: #E24B4A; flex-shrink: 0; }
+.period-text { font-size: 13px; color: #D3D1C7; }
+.steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+.step-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; }
+.step-num { font-size: 20px; font-weight: 500; color: #E24B4A; line-height: 1; margin-bottom: 6px; }
+.step-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.step-desc { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+.bonus-card { background: #FAEEDA; border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; gap: 12px; align-items: flex-start; }
+.bonus-icon { width: 32px; height: 32px; border-radius: 50%; background: #EF9F27; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bonus-title { font-size: 13px; font-weight: 500; color: #633806; margin-bottom: 3px; }
+.bonus-desc { font-size: 12px; color: #854F0B; line-height: 1.55; }
+.form-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1rem; }
+.form-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.25rem; }
+.field { margin-bottom: 1rem; }
+.label { font-size: 13px; color: var(--color-text-secondary); display: block; margin-bottom: 5px; }
+.req { color: #E24B4A; margin-left: 2px; }
+input[type=text], input[type=email], input[type=url], select {
+  width: 80%; padding: 9px 12px; font-size: 14px; font-family: var(--font-sans);
+  border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md);
+  background: var(--color-background-primary); color: var(--color-text-primary); outline: none;
+}
+input:focus, select:focus { border-color: #E24B4A; box-shadow: 0 0 0 3px rgba(226,75,74,0.1); }
+.platform-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.plat { border: 1.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.625rem 0.75rem; cursor: pointer; text-align: center; }
+.plat.sel { border-color: #E24B4A; background: #FCEBEB; }
+.plat-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.plat.sel .plat-name { color: #A32D2D; }
+.plat-handle { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+.plat.sel .plat-handle { color: #E24B4A; }
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+.check-item { display: flex; align-items: center; gap: 8px; }
+.check-item input[type=checkbox] { accent-color: #E24B4A; width: 15px; height: 15px; flex-shrink: 0; }
+.check-item label { font-size: 13px; color: var(--color-text-secondary); cursor: pointer; line-height: 1.4; }
+.agree-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 1.25rem; }
+.agree-row input[type=checkbox] { accent-color: #E24B4A; width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+.agree-text { font-size: 12px; color: var(--color-text-secondary); line-height: 1.55; }
+.submit-btn { width: 100%; padding: 13px; background: #E24B4A; color: white; border: none; border-radius: var(--border-radius-md); font-size: 15px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); }
+.submit-btn:disabled { background: var(--color-border-tertiary); cursor: not-allowed; }
+.submit-btn:not(:disabled):hover { background: #A32D2D; }
+.hint { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; }
+.success-box { display: none; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 2rem 1.5rem; text-align: center; }
+.success-icon { width: 52px; height: 52px; background: #E24B4A; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.success-box h3 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; }
+.success-box p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+.ref-num { display: inline-block; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0.75rem 0; letter-spacing: 0.08em; }
+.bonus-reminder { background: #FAEEDA; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin-top: 1rem; }
+.bonus-reminder p { font-size: 12px; color: #633806; line-height: 1.55; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+
+<h2 class="sr-only">ASTONE 10K Fans 活動登記表單</h2>
+
+<div class="hero">
+  <div class="hero-accent"></div>
+  <div class="brand">ASTONE HELMETS × 萬人見證活動</div>
+  <div class="hero-tag">#ASTONE10KFANS</div>
+  <h1>向萬人見證<br>你的騎士時刻</h1>
+  <p class="hero-desc">戴上 ASTONE 產品拍攝照片或影片，上傳至社群平台並完成登記，即可參加抽獎！得獎者將獲得 <strong style="color:#fff;">ASTONE 自選安全帽</strong> 一頂。</p>
+  <div class="period-bar">
+    <div class="period-dot"></div>
+    <span class="period-text">活動期間：2026年 4 月 15 日 — 5 月 15 日 23:59</span>
+  </div>
+</div>
+
+<div class="steps-row">
+  <div class="step-card">
+    <div class="step-num">01</div>
+    <div class="step-title">拍攝</div>
+    <div class="step-desc">手持任一 ASTONE 產品拍照或錄影，本人需入鏡</div>
+  </div>
+  <div class="step-card">
+    <div class="step-num">02</div>
+    <div class="step-title">發佈</div>
+    <div class="step-desc">公開上傳至 IG / FB / Threads，標記官方帳號並加入 Hashtag</div>
+  </div>
+  <div class="step-card">
+    <div class="step-num">03</div>
+    <div class="step-title">登記</div>
+    <div class="step-desc">填寫本表單上傳貼文連結，完成報名！</div>
+  </div>
+</div>
+
+<div class="bonus-card">
+  <div class="bonus-icon">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4l-3.7 1.9.7-4.1L2 5.3l4.2-.7z"/></svg>
+  </div>
+  <div>
+    <div class="bonus-title">加碼驚喜！貼文衝破 1,000 讚</div>
+    <div class="bonus-desc">活動期間私訊官方帳號並出示貼文，即可兌換神秘小禮物。</div>
+  </div>
+</div>
+
+<div class="form-card" id="main-form">
+  <div class="form-title">活動報名登記</div>
+
+  <div class="row2">
+    <div class="field">
+      <label class="label">姓名<span class="req">*</span></label>
+      <input type="text" id="name" placeholder="真實姓名" oninput="chk()" />
+    </div>
+    <div class="field">
+      <label class="label">聯絡電話</label>
+      <input type="text" id="phone" placeholder="09xx-xxx-xxx" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">電子信箱<span class="req">*</span></label>
+    <input type="email" id="email" placeholder="example@mail.com" oninput="chk()" />
+    <p class="hint">得獎通知將寄至此信箱，請務必填寫正確</p>
+  </div>
+
+  <div class="field">
+    <label class="label">發佈平台<span class="req">*</span>（可複選）</label>
+    <div class="platform-row">
+      <div class="plat" id="p-ig" onclick="togPlat('ig')">
+        <div class="plat-name">Instagram</div>
+        <div class="plat-handle">@astone_helmets</div>
+      </div>
+      <div class="plat" id="p-fb" onclick="togPlat('fb')">
+        <div class="plat-name">Facebook</div>
+        <div class="plat-handle">@Astone Helmets</div>
+      </div>
+      <div class="plat" id="p-th" onclick="togPlat('th')">
+        <div class="plat-name">Threads</div>
+        <div class="plat-handle">@astone_helmets</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">貼文連結<span class="req">*</span></label>
+    <input type="url" id="posturl" placeholder="https://www.instagram.com/p/..." oninput="chk()" />
+    <p class="hint">請貼上您已公開發佈的貼文網址（確認為公開狀態）</p>
+  </div>
+
+  <div class="field">
+    <label class="label" style="margin-bottom: 8px;">請確認您已完成以下步驟<span class="req">*</span></label>
+    <div class="checklist">
+      <div class="check-item">
+        <input type="checkbox" id="c1" onchange="chk()" />
+        <label for="c1">已追蹤並按讚 ASTONE 官方帳號</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c2" onchange="chk()" />
+        <label for="c2">已標記 @astone_helmets（IG）或 @Astone Helmets（FB）</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c3" onchange="chk()" />
+        <label for="c3">貼文已加入 Hashtag <strong>#ASTONE10KFANS</strong></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c4" onchange="chk()" />
+        <label for="c4">貼文為公開狀態，且本人有入鏡</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="agree-row">
+    <input type="checkbox" id="agree" onchange="chk()" />
+    <label class="agree-text" for="agree">我同意 AstoneHelmets 使用本人資料進行抽獎活動，並了解主辦單位保有活動修改、終止及解釋之權益。</label>
+  </div>
+
+  <button class="submit-btn" id="sub-btn" onclick="doSubmit()" disabled>送出報名</button>
+</div>
+
+<div class="success-box" id="success-box">
+  <div class="success-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  </div>
+  <h3>報名完成！</h3>
+  <p>感謝您參加 <strong>#ASTONE10KFANS</strong> 活動<br>得獎結果將於活動結束後公告並寄信通知。</p>
+  <div class="ref-num" id="ref-num"></div>
+  <div class="bonus-reminder">
+    <p>貼文如果突破 1,000 讚，記得在活動期間私訊 ASTONE 官方帳號出示貼文，即可兌換神秘小禮物！</p>
+  </div>
+  <button onclick="resetForm()" style="margin-top: 1.25rem; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); border-radius: var(--border-radius-md); padding: 9px 20px; font-size: 14px; cursor: pointer; font-family: var(--font-sans);">再次報名</button>
+</div>
+
+<script>
+var plats = {};
+function togPlat(p) {
+  plats[p] = !plats[p];
+  document.getElementById('p-'+p).classList.toggle('sel', plats[p]);
+  chk();
+}
+function chk() {
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var url = document.getElementById('posturl').value.trim();
+  var anyPlat = Object.values(plats).some(Boolean);
+  var allChecks = ['c1','c2','c3','c4'].every(function(id){ return document.getElementById(id).checked; });
+  var agreed = document.getElementById('agree').checked;
+  var ok = name && email && url && anyPlat && allChecks && agreed;
+  document.getElementById('sub-btn').disabled = !ok;
+}
+function doSubmit() {
+  var btn = document.getElementById('sub-btn');
+  btn.textContent = '送出中...';
+  btn.disabled = true;
+  setTimeout(function() {
+    document.getElementById('main-form').style.display = 'none';
+    var box = document.getElementById('success-box');
+    box.style.display = 'block';
+    var id = 'AS10K-' + Math.floor(Math.random() * 900000 + 100000);
+    document.getElementById('ref-num').textContent = id;
+  }, 1000);
+}
+function resetForm() {
+  document.getElementById('success-box').style.display = 'none';
+  document.getElementById('main-form').style.display = 'block';
+  document.getElementById('name').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('posturl').value = '';
+  ['c1','c2','c3','c4','agree'].forEach(function(id){ document.getElementById(id).checked = false; });
+  plats = {};
+  ['ig','fb','th'].forEach(function(p){ document.getElementById('p-'+p).classList.remove('sel'); });
+  document.getElementById('sub-btn').disabled = true;
+  document.getElementById('sub-btn').textContent = '送出報名';
+}
+</script>
